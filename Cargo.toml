@@ -1,0 +1,13 @@
+[package]
+name = "rueessentials"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Essential commands for Horizon: homes, spawn, warps, teleports, kits with a GUI wizard, remote ender chest. Permissions via the Horizon permission service."
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
