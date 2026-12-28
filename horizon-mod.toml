@@ -9,7 +9,7 @@ homepage = "https://github.com/Anhelm/RuEssentials"
 issues = "https://github.com/Anhelm/RuEssentials/issues"
 
 api = "0.2"
-side = "both"
+side = "server"
 capabilities = ["registries"]
 
 [native]
