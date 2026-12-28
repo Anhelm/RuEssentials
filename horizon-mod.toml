@@ -4,9 +4,13 @@ version = "0.1.0"
 description = "Essential commands for Horizon: homes, spawn, warps, teleports, kits with a GUI wizard, remote ender chest. Every command is gated by a permission node of the Horizon permission service."
 authors = ["Anhelm"]
 license = "MIT"
+license_url = "https://github.com/Anhelm/RuEssentials/blob/main/LICENSE"
+homepage = "https://github.com/Anhelm/RuEssentials"
+issues = "https://github.com/Anhelm/RuEssentials/issues"
 
 api = "0.2"
 side = "both"
+capabilities = ["registries"]
 
 [native]
 game = "26.4.1"
