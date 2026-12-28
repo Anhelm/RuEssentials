@@ -171,8 +171,8 @@ const USAGES: &[(&str, &str)] = &[
         "addlimitwarp <user:rueessentials:user> <amount:integer(-1000,1000)>",
         "addlimitwarp",
     ),
-    ("tp <x:number> <y:number> <z:number>", "tp"),
-    ("tp <user:rueessentials:user> <x:number> <y:number> <z:number>", "tp"),
+    ("tp <coords:vec3>", "tp"),
+    ("tp <who:rueessentials:user> <coords:vec3>", "tp"),
     ("tpa <user:rueessentials:user>", "tpa"),
     ("tphere <user:rueessentials:user>", "tphere"),
     ("kit", "kit"),
@@ -528,7 +528,7 @@ fn owned_args(invocation: &CommandInvocation) -> OwnedArgs {
     let mut out = OwnedArgs::default();
     for argument in &invocation.arguments {
         match argument.name.as_str() {
-            "user" | "player" => match &argument.value {
+            "user" | "player" | "who" => match &argument.value {
                 CommandArgumentValue::Player(player) => {
                     out.user = Some(state::uuid_key(player.uuid()))
                 }
@@ -546,9 +546,13 @@ fn owned_args(invocation: &CommandInvocation) -> OwnedArgs {
                     out.amount = Some(value as i64);
                 }
             }
-            "x" => out.x = number_of(&argument.value),
-            "y" => out.y = number_of(&argument.value),
-            "z" => out.z = number_of(&argument.value),
+            "coords" => {
+                if let CommandArgumentValue::Vec3([x, y, z]) = argument.value {
+                    out.x = Some(x);
+                    out.y = Some(y);
+                    out.z = Some(z);
+                }
+            }
             _ => {}
         }
     }
